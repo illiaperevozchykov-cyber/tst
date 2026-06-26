@@ -1,0 +1,46 @@
+"""""
+hp = 15
+speed = 10
+armor = 0
+stam = 50
+alcrati_upgrade = False
+armor_upgrade = False
+stamina_upgrade = True
+Its important to understand taht when you grab your code by defining it as "global" it would try to fetch code from its source
+i.e If hp pot in the file would be defined as "15" it would be "15" EVERYTIME
+"""
+def hp_pot(hp, speed, armor, stam,
+           alcrati_upgrade, armor_upgrade, stamina_upgrade):
+    restr = 15
+    hp += restr
+
+    if alcrati_upgrade and armor_upgrade and stamina_upgrade:
+        speed_boost = 2
+        armr_bst = 4
+        stm_bst = 20
+        speed += speed_boost
+        armor += armr_bst
+        stam += stm_bst
+        print(f"You drink your armory-alcrati-staminy potion, you restore {restr} hp, gain {speed_boost} speed, {armr_bst} armor and {stm_bst} stamina")
+    elif alcrati_upgrade and armor_upgrade:
+        speed_boost = 2
+        armr_bst = 4
+        speed += speed_boost
+        armor += armr_bst
+        print(f"You drink your armory-alcrati potion, you restore {restr} hp, gain {speed_boost} speed and {armr_bst} armor")
+    elif alcrati_upgrade:
+        speed_boost = 2
+        speed += speed_boost
+        print(f"You drink your alcrati potion, you restore {restr} hp, and gain {speed_boost} speed")
+    elif armor_upgrade:
+        armr_bst = 2
+        armor += armr_bst
+        print(f"You drink your armory potion, you restore {restr} hp, and gain {armr_bst} armor")
+    elif stamina_upgrade:
+        stm_bst = 20
+        stam += stm_bst
+        print(f"You drink your stamina-hp potion, you restore {restr} hp and recover {stm_bst} stamina")
+    else:
+        print(f"You restore {restr} hp")
+
+    return hp, speed, armor, stam
